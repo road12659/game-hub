@@ -25,9 +25,18 @@ export default function RegistrationModal({ tournament, game, onClose, onRegiste
   const [success, setSuccess] = useState(false);
 
   // Determine which fields are relevant for the game
-  const isEfootball = game.slug === 'efootball';
-  const gamerTagLabel = isEfootball ? 'eFootball Gamer Tag' : 'CODM Username';
-  const gameIdLabel = isEfootball ? 'eFootball ID' : 'CODM Player ID';
+  const gameFieldText: Record<string, { tag: string; id: string; tagHint: string; idHint: string }> = {
+    efootball: { tag: 'eFootball Gamer Tag', id: 'eFootball ID', tagHint: 'Your eFootball in-game name', idHint: 'Your eFootball ID number' },
+    codm: { tag: 'CODM Username', id: 'CODM Player ID', tagHint: 'Your CODM in-game name', idHint: 'Your CODM Player ID' },
+  };
+  const fieldText = gameFieldText[game.slug] ?? {
+    tag: `${game.name} In-Game Name`,
+    id: `${game.name} Player ID`,
+    tagHint: `Your ${game.name} in-game name`,
+    idHint: `Your ${game.name} player ID`,
+  };
+  const gamerTagLabel = fieldText.tag;
+  const gameIdLabel = fieldText.id;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -190,7 +199,7 @@ export default function RegistrationModal({ tournament, game, onClose, onRegiste
                   className="input"
                   value={formData.gamer_tag}
                   onChange={(e) => setFormData({ ...formData, gamer_tag: e.target.value })}
-                  placeholder={isEfootball ? 'Your eFootball in-game name' : 'Your CODM in-game name'}
+                  placeholder={fieldText.tagHint}
                 />
               </div>
 
@@ -201,7 +210,7 @@ export default function RegistrationModal({ tournament, game, onClose, onRegiste
                   className="input"
                   value={formData.game_specific_id}
                   onChange={(e) => setFormData({ ...formData, game_specific_id: e.target.value })}
-                  placeholder={isEfootball ? 'Your eFootball ID number' : 'Your CODM Player ID'}
+                  placeholder={fieldText.idHint}
                 />
               </div>
 
