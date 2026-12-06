@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: rgba(42, 58, 92, 0.3);
+  }
+
+  body {
+    @apply bg-arena-950 text-gray-200 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wide;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-arena-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-arena-700 rounded;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-arena-600;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm
+           bg-gradient-to-r from-neon-500 to-neon-600 text-arena-950
+           hover:from-neon-400 hover:to-neon-500 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-neon-400 focus:ring-offset-2 focus:ring-offset-arena-950
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm
+           bg-arena-800 text-gray-100 border border-arena-600
+           hover:bg-arena-750 hover:border-arena-500 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-arena-500
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm
+           text-gray-400 hover:text-white hover:bg-arena-800 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-arena-600;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm
+           bg-red-600 text-white hover:bg-red-500 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-red-400
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-arena-900 border border-arena-700/60 rounded-xl overflow-hidden
+           hover:border-arena-600 transition-all duration-300;
+  }
+
+  .input {
+    @apply w-full bg-arena-850 border border-arena-700 rounded-lg px-4 py-2.5 text-gray-100
+           placeholder:text-gray-500 text-sm
+           focus:outline-none focus:ring-2 focus:ring-neon-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-300 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-page {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-neon-400 via-neon-500 to-electric-500 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-arena-900/80 backdrop-blur-md border border-arena-700/50;
+  }
+}
