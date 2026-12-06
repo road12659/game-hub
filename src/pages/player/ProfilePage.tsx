@@ -36,6 +36,8 @@ export default function ProfilePage() {
     efootball_id: '',
     codm_username: '',
     codm_player_id: '',
+    fcmobile_username: '',
+    fcmobile_player_id: '',
     platform: '',
     phone: '',
   });
@@ -61,6 +63,8 @@ export default function ProfilePage() {
       efootball_id: profile.efootball_id ?? '',
       codm_username: profile.codm_username ?? '',
       codm_player_id: profile.codm_player_id ?? '',
+      fcmobile_username: profile.fcmobile_username ?? '',
+      fcmobile_player_id: profile.fcmobile_player_id ?? '',
       platform: profile.platform ?? '',
       phone: profile.phone ?? '',
     });
@@ -112,6 +116,8 @@ export default function ProfilePage() {
       efootball_id: formData.efootball_id.trim() || null,
       codm_username: formData.codm_username.trim() || null,
       codm_player_id: formData.codm_player_id.trim() || null,
+      fcmobile_username: formData.fcmobile_username.trim() || null,
+      fcmobile_player_id: formData.fcmobile_player_id.trim() || null,
       platform: formData.platform.trim() || null,
       phone: formData.phone.trim() || null,
     };
@@ -216,7 +222,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Game IDs */}
-            {(publicProfile.efootball_gamer_tag || publicProfile.codm_username) && (
+            {(publicProfile.efootball_gamer_tag || publicProfile.codm_username || publicProfile.fcmobile_username) && (
               <div className="pt-4 border-t border-arena-800">
                 <h3 className="text-xs text-gray-500 uppercase tracking-wide mb-3">Gaming IDs</h3>
                 <div className="space-y-2">
@@ -237,6 +243,16 @@ export default function ProfilePage() {
                       <span className="text-gray-200">{publicProfile.codm_username}</span>
                       {publicProfile.codm_player_id && (
                         <span className="text-xs text-gray-500">({publicProfile.codm_player_id})</span>
+                      )}
+                    </div>
+                  )}
+                  {publicProfile.fcmobile_username && (
+                    <div className="flex items-center gap-2 text-sm">
+                      <Gamepad2 className="w-4 h-4 text-blue-400" />
+                      <span className="text-gray-500">FC Mobile:</span>
+                      <span className="text-gray-200">{publicProfile.fcmobile_username}</span>
+                      {publicProfile.fcmobile_player_id && (
+                        <span className="text-xs text-gray-500">({publicProfile.fcmobile_player_id})</span>
                       )}
                     </div>
                   )}
@@ -412,6 +428,26 @@ export default function ProfilePage() {
                   value={formData.codm_player_id}
                   onChange={(e) => setFormData({ ...formData, codm_player_id: e.target.value })}
                   placeholder="Your CODM Player ID"
+                />
+              </div>
+              <div>
+                <label className="label">FC Mobile Username</label>
+                <input
+                  type="text"
+                  className="input"
+                  value={formData.fcmobile_username}
+                  onChange={(e) => setFormData({ ...formData, fcmobile_username: e.target.value })}
+                  placeholder="Your FC Mobile in-game name"
+                />
+              </div>
+              <div>
+                <label className="label">FC Mobile Player ID</label>
+                <input
+                  type="text"
+                  className="input"
+                  value={formData.fcmobile_player_id}
+                  onChange={(e) => setFormData({ ...formData, fcmobile_player_id: e.target.value })}
+                  placeholder="Your FC Mobile player ID"
                 />
               </div>
             </div>

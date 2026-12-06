@@ -59,6 +59,8 @@ export interface Profile {
   efootball_id: string | null;
   codm_username: string | null;
   codm_player_id: string | null;
+  fcmobile_username: string | null;
+  fcmobile_player_id: string | null;
   platform: string | null;
   phone: string | null;
   created_at: string;
@@ -77,6 +79,8 @@ export interface PublicProfile {
   efootball_id: string | null;
   codm_username: string | null;
   codm_player_id: string | null;
+  fcmobile_username: string | null;
+  fcmobile_player_id: string | null;
   platform: string | null;
   created_at: string;
 }

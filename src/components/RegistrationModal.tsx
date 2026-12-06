@@ -28,6 +28,7 @@ export default function RegistrationModal({ tournament, game, onClose, onRegiste
   const gameFieldText: Record<string, { tag: string; id: string; tagHint: string; idHint: string }> = {
     efootball: { tag: 'eFootball Gamer Tag', id: 'eFootball ID', tagHint: 'Your eFootball in-game name', idHint: 'Your eFootball ID number' },
     codm: { tag: 'CODM Username', id: 'CODM Player ID', tagHint: 'Your CODM in-game name', idHint: 'Your CODM Player ID' },
+    fcmobile: { tag: 'FC Mobile Username', id: 'FC Mobile Player ID', tagHint: 'Your FC Mobile in-game name', idHint: 'Your FC Mobile player ID' },
   };
   const fieldText = gameFieldText[game.slug] ?? {
     tag: `${game.name} In-Game Name`,
