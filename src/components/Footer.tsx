@@ -27,6 +27,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-500">
               <li><Link to="/tournaments" className="hover:text-neon-400 transition-colors">Browse Tournaments</Link></li>
               <li><Link to="/tournaments?game=efootball" className="hover:text-neon-400 transition-colors">eFootball</Link></li>
+              <li><Link to="/tournaments?game=fcmobile" className="hover:text-neon-400 transition-colors">FC Mobile</Link></li>
               <li><Link to="/tournaments?game=codm" className="hover:text-neon-400 transition-colors">CODM</Link></li>
             </ul>
           </div>
@@ -64,7 +65,7 @@ export default function Footer() {
 
         <div className="border-t border-arena-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-gray-600">© {new Date().getFullYear()} Gaming Arena. Built for Ghanaian gamers.</p>
-          <p className="text-xs text-gray-600">eFootball and CODM are trademarks of their respective owners.</p>
+          <p className="text-xs text-gray-600">eFootball, FC Mobile and CODM are trademarks of their respective owners.</p>
         </div>
       </div>
     </footer>

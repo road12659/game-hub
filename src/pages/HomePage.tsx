@@ -81,7 +81,7 @@ export default function HomePage() {
 
             <p className="text-base sm:text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto mb-8 animate-slide-up">
               Discover tournaments, compete with the best, and build your competitive legacy.
-              eFootball and Call of Duty Mobile competitions for Ghanaian gamers.
+              eFootball, FC Mobile and Call of Duty Mobile competitions for Ghanaian gamers.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 animate-slide-up">
