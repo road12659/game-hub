@@ -24,7 +24,7 @@ export default function HomePage() {
           .order('starts_at', { ascending: true })
           .limit(6),
         Promise.all([
-          supabase.from('profiles').select('id', { count: 'exact', head: true }),
+          supabase.from('public_profiles').select('id', { count: 'exact', head: true }),
           supabase.from('tournaments').select('id', { count: 'exact', head: true }).eq('is_published', true),
           supabase.from('tournaments').select('id', { count: 'exact', head: true }).eq('is_published', true).in('status', ['ongoing', 'registration_open']),
         ]),
